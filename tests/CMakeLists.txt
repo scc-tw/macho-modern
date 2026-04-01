@@ -1,0 +1,10 @@
+function(macho_add_test name)
+    add_executable(${name} ${name}.cpp)
+    target_link_libraries(${name} PRIVATE macho::macho-modern GTest::gtest_main)
+    add_test(NAME ${name} COMMAND ${name})
+endfunction()
+
+macho_add_test(core_test)
+macho_add_test(platform_test)
+macho_add_test(view_test)
+macho_add_test(editor_test)
